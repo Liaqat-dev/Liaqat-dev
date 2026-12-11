@@ -1,16 +1,32 @@
-## Hi there 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Liaqat Ali, full-stack developer in Lahore. A request travels from the interface through the API to the database and back." src="assets/banner-light.svg" width="100%">
+</picture>
 
-<!--
-**Liaqat-dev/Liaqat-dev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<br>
 
-Here are some ideas to get you started:
+I take products from an empty repo to a deployed app, on the web and on phones. Most of my work is full-stack: I design the schema, write the API, build the interface on top of it and ship it.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected work
+
+| Project | What it is | Built with |
+|---|---|---|
+| [**ResuCraft**](https://resucraft-client.vercel.app) | Resume builder with its own client and API server ([client](https://github.com/Liaqat-dev/resucraft-client), [server](https://github.com/Liaqat-dev/resucraft-server)) | TypeScript, Node.js |
+| [**Apex Plus**](https://apex-plus.vercel.app) | Static website, live on Vercel ([code](https://github.com/Liaqat-dev/apex-PLUS)) | HTML, CSS |
+| [**Portfolio**](https://liaqat-dev-portfolio.vercel.app) | My personal site ([code](https://github.com/Liaqat-dev/liaqat-dev-portfolio)) | TypeScript |
+| [**RISEBLOG**](https://github.com/Liaqat-dev/RISEBLOG) | Blogging platform | TypeScript |
+| [**ImgToWebp**](https://github.com/Liaqat-dev/ImgToWebp) | Converts images to WebP | JavaScript |
+
+## Stack by layer
+
+| Layer | Tools |
+|---|---|
+| Interface | React, Angular, React Native, Expo, Tailwind CSS |
+| API | Node.js, Express, Laravel, Python |
+| Data | MongoDB, PostgreSQL, Prisma, Firebase |
+| Shipping | Docker, Vercel, Vitest, Cypress, Postman |
+
+## Contact
+
+I'm open to freelance projects and full-time roles. Message me on [LinkedIn](https://www.linkedin.com/in/dev-liaqat-ali), or see more of my work on [my portfolio](https://liaqat-dev-portfolio.vercel.app).
