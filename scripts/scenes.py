@@ -358,7 +358,7 @@ def orion(c):
                  ("Refreshed before the 30 minutes run out", 8.4, RENEWED + 0.3),
                  ("Still signed in, nothing interrupted", RENEWED + 0.3, T - 0.6)])
     x0, y0 = phone(s, c)
-    scr = lambda inner: f'<rect x="{x0}" y="{y0}" width="216" height="480" fill="{D["screen"]}"/>{status_bar(x0, y0)}{inner}'
+    scr = lambda inner: f'<g clip-path="url(#scr)"><rect x="{x0}" y="{y0}" width="216" height="480" fill="{D["screen"]}"/>{status_bar(x0, y0)}{inner}</g>'
     # screen 1: sign in
     field = lambda y, label: (text(label, x0 + 18, y, "sans", 11, D["muted"])
                               + f'<rect x="{x0 + 16}" y="{y + 8}" width="184" height="36" rx="9" fill="{D["card"]}" stroke="{D["line"]}"/>')

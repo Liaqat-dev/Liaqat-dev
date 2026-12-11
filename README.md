@@ -54,6 +54,12 @@ A mobile app for security staffing. Clients request guards, security providers a
 
 The iOS and Android app for the Orion Intelligence platform, in active development.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scene-orion-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-orion-light.svg">
+  <img alt="Replay: sign-in asks for a two-factor code, the token is saved to the Keychain and refreshed before the 30-minute expiry" src="assets/scene-orion-light.svg" width="100%">
+</picture>
+
 - Sign-in with two-factor authentication, email verification, password reset and account recovery
 - Sessions restore at launch and refresh before the 30-minute token expires, with tokens stored in the iOS Keychain and Android Keystore
 - Only a rejected token signs a user out, so going offline or a server error never does
