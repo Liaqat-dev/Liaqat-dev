@@ -90,8 +90,8 @@ A school management system with a staff portal, a student portal and a public la
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scene-alhamd-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/scene-alhamd-light.svg">
-  <img alt="Replay: a teacher marks attendance for ICS 11, Express upserts one Attendance row per student, and the student sees it on their portal" src="assets/scene-alhamd-light.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-alhamd-dark.svg">
+  <img alt="Replay: a teacher marks attendance for ICS 11, Express upserts one Attendance row per student, and the student sees it on their portal" src="assets/scene-alhamd-dark.svg" width="100%">
 </picture>
 
 - Class attendance for staff to mark each day
