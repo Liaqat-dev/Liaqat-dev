@@ -1,4 +1,4 @@
-name: Update activity chart
+name: Update activity charts
 
 on:
   schedule:
@@ -26,6 +26,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-dark.svg assets/activity-light.svg
-          git commit -m "Update activity chart"
+          git add assets/activity-dark.svg assets/activity-light.svg assets/calendar-dark.svg assets/calendar-light.svg
+          git commit -m "Update activity charts"
           git push

@@ -14,9 +14,11 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else "assets"
 
 THEMES = {
     "dark": dict(title="#f0f3f6", body="#c4ccd5", muted="#8a939e", faint="#5b636d",
-                 band="#161b22", line="#2a313b", bar="#3a424d", accent="#e8a93f"),
+                 band="#161b22", line="#2a313b", bar="#3a424d", accent="#e8a93f",
+                 ramp=["#161b22", "#4a3818", "#7a5a1f", "#b07f2c", "#e8a93f"]),
     "light": dict(title="#1b1f24", body="#3d454e", muted="#636c76", faint="#9aa3ad",
-                  band="#f6f8fa", line="#d6dce2", bar="#c9d1d9", accent="#a86a00"),
+                  band="#f6f8fa", line="#d6dce2", bar="#c9d1d9", accent="#a86a00",
+                  ramp=["#eef1f4", "#f6dfae", "#e9b95a", "#c98a1c", "#9a6100"]),
 }
 SANS = "'IBM Plex Sans','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,'Cascadia Mono',SFMono-Regular,Consolas,Menlo,monospace"
@@ -38,7 +40,11 @@ def fetch(user):
             days[date.fromisoformat(dates[cell_id])] = 0 if m.group(1) == "No" else int(m.group(1).replace(",", ""))
     if len(days) < 300:
         raise SystemExit(f"calendar looks wrong: only {len(days)} days parsed")
-    return dict(sorted(days.items()))
+    levels = {}
+    for cell_id, lvl in re.findall(r'id="([^"]+)"\s+data-level="(\d)"', page):
+        if cell_id in dates:
+            levels[date.fromisoformat(dates[cell_id])] = int(lvl)
+    return dict(sorted(days.items())), levels
 
 
 def stats(days):
@@ -159,9 +165,52 @@ def build(s, c):
     return "\n".join(o)
 
 
+def calendar(days, levels, c):
+    """The contribution grid: one column per week, Sunday at the top, GitHub's own levels."""
+    cell, gap, left, top = 14, 3, 40, 28
+    first = min(days)
+    first_sunday = first - timedelta(days=(first.weekday() + 1) % 7)
+    ncols = (max(days) - first_sunday).days // 7 + 1
+    W = left + ncols * (cell + gap) - gap
+    H = top + 7 * (cell + gap) - gap + 44
+    total = sum(days.values())
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">',
+         f'<title id="t">{total} contributions from {first:%B %Y} to {max(days):%B %Y}, one square per day</title>']
+    last_month = None
+    for col in range(ncols):
+        week_start = first_sunday + timedelta(days=col * 7)
+        for row in range(7):
+            d = week_start + timedelta(days=row)
+            if d not in days:
+                continue
+            x, y = left + col * (cell + gap), top + row * (cell + gap)
+            lvl = levels.get(d, 0)
+            stroke = f' stroke="{c["line"]}"' if lvl == 0 else ""
+            o.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{c["ramp"][lvl]}"{stroke}/>')
+            if d.day == 1 or (col == 0 and row == 0 and d.day < 22):
+                if d.month != last_month and col < ncols - 1:
+                    o.append(t(x, top - 10, f"{d:%b}", 12, c["muted"], mono=True))
+                    last_month = d.month
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        o.append(t(0, top + row * (cell + gap) + 11, name, 12, c["muted"], mono=True))
+    ly = H - 16
+    o.append(t(left, ly + 11, f"{total} contributions in the last year", 13, c["body"]))
+    lx = W - 5 * (cell + gap) - 40
+    o.append(t(lx - 10, ly + 11, "Less", 12, c["muted"], anchor="end"))
+    for i in range(5):
+        stroke = f' stroke="{c["line"]}"' if i == 0 else ""
+        o.append(f'<rect x="{lx + i * (cell + gap)}" y="{ly}" width="{cell}" height="{cell}" rx="3" fill="{c["ramp"][i]}"{stroke}/>')
+    o.append(t(lx + 5 * (cell + gap) + 6, ly + 11, "More", 12, c["muted"]))
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 if __name__ == "__main__":
-    data = stats(fetch(USER))
+    days, levels = fetch(USER)
+    data = stats(days)
     for name, colors in THEMES.items():
         with open(f"{OUT}/activity-{name}.svg", "w", encoding="utf-8", newline="\n") as fh:
             fh.write(build(data, colors))
+        with open(f"{OUT}/calendar-{name}.svg", "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(calendar(days, levels, colors))
     print(f'{data["total"]} contributions, longest streak {data["longest"]}, current {data["current"]}')
