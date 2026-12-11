@@ -77,16 +77,16 @@ def log_panel(s, c, x, y, w, h, title, tech, lines, size=12.5):
             s.raw(flash(f'<rect x="{x + 6}" y="{ly - 16}" width="{w - 12}" height="23" rx="6" fill="{D["accent"]}"/>', [at], 1.0, 0.12))
 
 
-def data_panel(s, c, x, y, w, h, title, tech, cols, rows, size=12.5):
+def data_panel(s, c, x, y, w, h, title, tech, cols, rows, size=12.5, row_h=30):
     """cols: [(label, dx)]; rows: [(cells, flash_times)], a cell is (text, colour) or [(on, off, text, colour)]."""
     window(s, c, x, y, w, h, title, tech, 34)
     for label, dx in cols:
         s.base(text(label, x + dx, y + 60, "mono", 12, D["muted"]))
     s.base(f'<line x1="{x + 10}" x2="{x + w - 10}" y1="{y + 70}" y2="{y + 70}" stroke="{D["line"]}"/>')
     for r, (cells, flashes) in enumerate(rows):
-        ry = y + 96 + r * 30
+        ry = y + 96 + r * row_h
         if flashes:
-            s.raw(flash(f'<rect x="{x + 6}" y="{ry - 20}" width="{w - 12}" height="28" rx="6" fill="{D["accent"]}"/>', flashes, 1.2, 0.16))
+            s.raw(flash(f'<rect x="{x + 6}" y="{ry - 19}" width="{w - 12}" height="{row_h - 2}" rx="6" fill="{D["accent"]}"/>', flashes, 1.2, 0.16))
         for (label, dx), cell in zip(cols, cells):
             if isinstance(cell, tuple):
                 s.base(text(cell[0], x + dx, ry, "mono", size, cell[1]))
@@ -606,14 +606,15 @@ def alhamd(c):
         sp.append(f'<rect x="{x}" y="{by + 124}" width="100" height="64" rx="12" fill="{D["card"]}" stroke="{D["line"]}"/>')
         sp.append(text(n, x + 14, by + 158, "sans600", 22, col))
         sp.append(text(lab, x + 14, by + 178, "sans", 11, D["muted"]))
-    days = ["P", "P", "P", "L0", "P", "P", "P", "P", "A"]
-    for i, d in enumerate(days):
+    days = [(1, "P"), (2, "P"), (3, "P"), (4, "P"), (7, "P"), (8, "P"), (9, "P"), (10, "P"), (11, "A")]
+    sp.append(text("School days in December", bx + 24, by + 206, "sans", 11, D["muted"]))
+    for i, (day, d) in enumerate(days):
         x = bx + 24 + (i % 7) * 50
-        y = by + 214 + (i // 7) * 50
-        col = {"P": D["green"], "A": RED}.get(d, D["line"])
-        sp.append(f'<rect x="{x}" y="{y}" width="42" height="42" rx="9" fill="{D["card"]}" stroke="{col if d != "L0" else D["line"]}"/>')
-        sp.append(text(str(i + 1), x + 21, y + 26, "mono", 12, D["text"] if d != "L0" else D["faint"], anchor="middle"))
-    sp.append(text("11 Dec: Absent", bx + 24 + 2 * 50 + 54, by + 290, "sans", 12, RED))
+        y = by + 220 + (i // 7) * 50
+        col = {"P": D["green"], "A": RED}[d]
+        sp.append(f'<rect x="{x}" y="{y}" width="42" height="42" rx="9" fill="{D["card"]}" stroke="{col}"/>')
+        sp.append(text(str(day), x + 21, y + 26, "mono", 12, D["text"], anchor="middle"))
+    sp.append(text("Thu 11 Dec: Absent", bx + 24 + 2 * 50 + 10, by + 296, "sans", 12, RED))
     s.show(clip("".join(sp)), [(STUDENT, T - 0.6)])
     cursor(s, [(0, bx + 470, by + 420)] + [p for i, t0 in enumerate(MARKS) for p in
                [(t0 - 0.3, pill_x[students[i][2]], by + 106 + i * 46 - 5), (t0 + 0.05, pill_x[students[i][2]], by + 106 + i * 46 - 5)]]
@@ -633,7 +634,7 @@ def alhamd(c):
         status = {"P": ("PRESENT", D["green"]), "A": ("ABSENT", RED), "L": ("LEAVE", D["accent"])}[mark]
         rows.append(([[(t0, T - 0.6, str(141 + i), D["text"])], [(t0, T - 0.6, "11", D["body"])],
                       [(t0, T - 0.6, "2026-12-11", D["body"])], [(t0, T - 0.6, status[0], status[1])]], [t0]))
-    data_panel(s, c, 872, 278, 400, 222, "Attendance", "Prisma, PostgreSQL", cols, rows, size=11.5)
+    data_panel(s, c, 872, 278, 400, 222, "Attendance", "Prisma, PostgreSQL", cols, rows, size=11.5, row_h=25)
     s.raw(packet("M840 210 C856 210 856 130 872 130", SAVE + 0.05, LOG_S, D["accent"]))
     s.raw(packet("M1220 254 L1220 278", LOG_S + 0.05, ROWS0, D["accent"]))
     s.raw(packet("M840 210 C856 210 856 130 872 130", LOG_S + 0.4, TOAST, D["green"], reverse=True))
