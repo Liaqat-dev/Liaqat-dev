@@ -20,6 +20,12 @@ These are private client and product repositories, so I describe them here inste
 
 A multi-tenant delivery dispatch system. Dispatchers assign and track orders, customers follow their delivery on a public tracking page and drivers work from a mobile app.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scene-dispatch-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-dispatch-light.svg">
+  <img alt="Replay: a dispatcher publishes order 1043, Celery offers it to online drivers, a driver accepts it and the customer tracks it live" src="assets/scene-dispatch-light.svg" width="100%">
+</picture>
+
 - Four apps in one Nx monorepo: an Angular dispatcher console, an Angular public tracking site, a React Native driver app and a FastAPI backend
 - Shared TypeScript domain types, API contracts and a typed HTTP client used by every app
 - Background jobs on Redis and Celery, and push notifications to drivers through Firebase Cloud Messaging

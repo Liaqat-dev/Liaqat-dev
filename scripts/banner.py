@@ -394,7 +394,8 @@ def build(c):
             s.raw(flash(f'<rect x="{dx + 8}" y="{y - 21}" width="{dw - 16}" height="30" rx="6" fill="{D["accent"]}"/>',
                         [DB_ASSIGN, PICKUP_DB, DELIVER_DB], 1.3, 0.16))
             s.base(text(rid, cols[0], y, "mono", 13, D["text"]))
-            states = [("driver_not_assigned", D["muted"], 0, PICKUP_DB - 0.15),
+            states = [("driver_not_assigned", D["muted"], 0, DB_ASSIGN - 0.15),
+                      ("pickup_initiated", D["body"], DB_ASSIGN, PICKUP_DB - 0.15),
                       ("picked_up", D["accent"], PICKUP_DB, DELIVER_DB - 0.15),
                       ("delivered", D["green"], DELIVER_DB, RESET)]
             for label, colr, on, off in states:
