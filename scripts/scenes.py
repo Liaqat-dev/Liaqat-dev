@@ -452,7 +452,7 @@ def subkeystore(c):
     steps(s, c, [("Customer picks the 1 year plan", 0.4, ORDER),
                  ("Clicks Order on WhatsApp", ORDER, LOG_O),
                  ("Server counts the click and redirects", LOG_O, CHAT),
-                 ("WhatsApp opens with the order typed out", CHAT, PANEL),
+                 ("WhatsApp opens with the order", CHAT, PANEL),
                  ("The seller sees the click in the panel", PANEL, T - 0.6)])
     bx, by = browser(s, c, 300, 20, 540, 480,
                      [(0, CHAT - 0.1, "localhost:3000/p/canva-pro"),
