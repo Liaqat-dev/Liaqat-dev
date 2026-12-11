@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="Liaqat Ali, full-stack developer in Lahore. A request travels from the interface through the API to the database and back." src="assets/banner-light.svg" width="100%">
+  <img alt="Liaqat Ali, full-stack developer in Lahore. A replay from Dispatch Engine: a driver accepts an order on the phone, the API logs each call, the database row updates and the map tracks the delivery." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <br>
