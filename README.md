@@ -37,6 +37,12 @@ A multi-tenant delivery dispatch system. Dispatchers assign and track orders, cu
 
 A mobile app for security staffing. Clients request guards, security providers assign them and guards manage their shifts.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scene-guardgo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-guardgo-light.svg">
+  <img alt="Replay: a guard checks in inside the site geofence, the client confirms the arrival and the guard starts the shift" src="assets/scene-guardgo-light.svg" width="100%">
+</picture>
+
 - Separate flows for clients, providers and guards, each with its own onboarding
 - Guard requests with schedules, shift tracking and guard reviews
 - Account verification, with review and blocked states

@@ -268,17 +268,17 @@ def guardgo(c):
                  ("The slot is in progress", DB_START, T - 0.6)])
     x0, y0 = phone(s, c)
     base = [status_bar(x0, y0), text("Today's shift", x0 + 16, y0 + 62, "sans500", 18, D["text"]),
-            f'<rect x="{x0 + 12}" y="{y0 + 78}" width="192" height="64" rx="12" fill="{D["card"]}" stroke="{D["line"]}"/>',
+            f'<rect x="{x0 + 12}" y="{y0 + 78}" width="192" height="86" rx="12" fill="{D["card"]}" stroke="{D["line"]}"/>',
             text("Emporium Mall, Gate 2", x0 + 24, y0 + 100, "sans500", 13, D["text"]),
             text("08:00 to 20:00, Johar Town", x0 + 24, y0 + 118, "sans", 11, D["muted"])]
     # mini map with the geofence
-    mxx, myy = x0 + 12, y0 + 152
-    base.append(f'<rect x="{mxx}" y="{myy}" width="192" height="138" rx="12" fill="{D["map"]}"/>')
-    for yy in (30, 80, 120):
+    mxx, myy = x0 + 12, y0 + 174
+    base.append(f'<rect x="{mxx}" y="{myy}" width="192" height="126" rx="12" fill="{D["map"]}"/>')
+    for yy in (24, 74, 112):
         base.append(f'<line x1="{mxx}" x2="{mxx + 192}" y1="{myy + yy}" y2="{myy + yy}" stroke="{D["road"]}" stroke-width="6"/>')
     for xx in (40, 120, 170):
-        base.append(f'<line x1="{mxx + xx}" x2="{mxx + xx}" y1="{myy}" y2="{myy + 138}" stroke="{D["road"]}" stroke-width="6"/>')
-    gx, gy = mxx + 120, myy + 70
+        base.append(f'<line x1="{mxx + xx}" x2="{mxx + xx}" y1="{myy}" y2="{myy + 126}" stroke="{D["road"]}" stroke-width="6"/>')
+    gx, gy = mxx + 120, myy + 62
     base.append(f'<circle cx="{gx}" cy="{gy}" r="40" fill="{D["green_soft"]}" stroke="{D["green"]}" stroke-dasharray="4 4"/>')
     base.append(f'<rect x="{gx - 6}" y="{gy - 6}" width="12" height="12" rx="3" fill="{D["green"]}"/>')
     for i, lab in enumerate(["Shifts", "Jobs", "Invoices", "Account"]):
@@ -287,23 +287,23 @@ def guardgo(c):
         base.append(text(lab, tx, y0 + 460, "sans", 10, D["text"] if i == 0 else D["muted"], anchor="middle"))
     s.base(f'<g clip-path="url(#scr)">{"".join(base)}</g>')
     s.raw(f'<g clip-path="url(#scr)"><g><circle r="11" fill="{D["accent_soft"]}"/><circle r="5.5" fill="{D["text"]}" stroke="{D["accent"]}" stroke-width="2.5"/>'
-          f'<animateMotion dur="{B.f(T)}s" repeatCount="indefinite" path="M{mxx + 22} {myy + 128} L{mxx + 40} {myy + 80} L{gx - 14} {myy + 80}" '
+          f'<animateMotion dur="{B.f(T)}s" repeatCount="indefinite" path="M{mxx + 40} {myy + 122} L{mxx + 40} {myy + 74} L{gx - 14} {myy + 74}" '
           f'keyTimes="0;{B.f(0.2 / T)};{B.f(INSIDE / T)};1" keyPoints="0;0;1;1" calcMode="linear"/></g></g>')
-    s.still.append(f'<circle cx="{gx - 14}" cy="{myy + 80}" r="5.5" fill="{D["text"]}" stroke="{D["accent"]}" stroke-width="2.5"/>')
+    s.still.append(f'<circle cx="{gx - 14}" cy="{myy + 74}" r="5.5" fill="{D["text"]}" stroke="{D["accent"]}" stroke-width="2.5"/>')
     # status chip, message, button
-    cx_, cy_ = x0 + 116, y0 + 52
+    cx_, cy_ = x0 + 24, y0 + 136
     timed(s, [(0, DB_IN + 0.3, chip(cx_, cy_ - 4, "Guard assigned", D["muted"], D["card"], D["line"])),
-              (DB_IN + 0.3, DB_START, chip(cx_ - 14, cy_ - 4, "Waiting for client", D["accent"], D["accent_soft"])),
-              (DB_START, T - 0.6, chip(cx_ + 14, cy_ - 4, "In progress", D["green"], D["green_soft"])),
+              (DB_IN + 0.3, DB_START, chip(cx_, cy_ - 4, "Waiting for client", D["accent"], D["accent_soft"])),
+              (DB_START, T - 0.6, chip(cx_, cy_ - 4, "In progress", D["green"], D["green_soft"])),
               (T - 0.6, T, chip(cx_, cy_ - 4, "Guard assigned", D["muted"], D["card"], D["line"]))])
-    msg = lambda a, b: text(a, x0 + 16, y0 + 314, "sans", 11.5, D["body"]) + text(b, x0 + 16, y0 + 331, "sans", 11.5, D["body"])
+    msg = lambda a, b: text(a, x0 + 16, y0 + 326, "sans", 11.5, D["body"]) + text(b, x0 + 16, y0 + 343, "sans", 11.5, D["body"])
     timed(s, [(0, INSIDE, msg("Head to the site to check in.", "Check-in opens inside the site area.")),
               (INSIDE, DB_IN + 0.3, msg("You are inside the site area.", "You can check in now.")),
               (DB_IN + 0.3, CONF + 0.4, msg("You are checked in. You can start", "once the client confirms your arrival.")),
               (CONF + 0.4, DB_START, msg("The client confirmed your arrival.", "You can start the shift.")),
               (DB_START, T - 0.6, msg("You are on duty. Check out when", "the shift ends.")),
               (T - 0.6, T, msg("Head to the site to check in.", "Check-in opens inside the site area."))])
-    bx_, by_ = x0 + 16, y0 + 352
+    bx_, by_ = x0 + 16, y0 + 362
     timed(s, [(0, INSIDE, button(bx_, by_, 184, 36, "Check in", D["faint"], D["card"], D["line"])),
               (INSIDE, DB_IN + 0.3, button(bx_, by_, 184, 36, "Check in", D["ink"], D["accent"])),
               (DB_IN + 0.3, CONF + 0.4, button(bx_, by_, 184, 36, "Start shift", D["faint"], D["card"], D["line"])),
