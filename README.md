@@ -73,8 +73,8 @@ A storefront and seller panel for a digital-tools reseller.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scene-subkeystore-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/scene-subkeystore-light.svg">
-  <img alt="Replay: a customer picks a plan and orders on WhatsApp, the server counts the click and redirects, and the seller sees it in the panel" src="assets/scene-subkeystore-light.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-subkeystore-dark.svg">
+  <img alt="Replay: a customer picks a plan and orders on WhatsApp, the server counts the click and redirects, and the seller sees it in the panel" src="assets/scene-subkeystore-dark.svg" width="100%">
 </picture>
 
 - A public catalog where customers place orders through WhatsApp
