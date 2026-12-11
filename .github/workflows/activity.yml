@@ -1,12 +1,23 @@
 name: Update activity charts
 
+# Rebuilds the contribution calendar and the activity chart from the public
+# GitHub calendar, and commits them only when the numbers changed.
 on:
   schedule:
-    - cron: "17 0 * * *" # every day at 00:17 UTC
-  workflow_dispatch:
+    - cron: "17 0 * * *" # every 24 hours, at 00:17 UTC (05:17 in Lahore)
+  push:
+    branches: [main]
+    paths:
+      - scripts/activity.py
+      - .github/workflows/activity.yml
+  workflow_dispatch: # run it by hand from the Actions tab
 
 permissions:
   contents: write
+
+concurrency:
+  group: activity-charts
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -16,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build chart
+      - name: Build charts
         run: python scripts/activity.py "${{ github.repository_owner }}" assets
       - name: Commit if changed
         run: |
@@ -28,4 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/activity-dark.svg assets/activity-light.svg assets/calendar-dark.svg assets/calendar-light.svg
           git commit -m "Update activity charts"
+          git pull --rebase origin main
           git push
