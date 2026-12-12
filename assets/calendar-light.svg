@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="938" height="188" viewBox="0 0 938 188" role="img" aria-labelledby="t">
-<title id="t">693 contributions from December 2025 to December 2026, one square per day</title>
+<title id="t">692 contributions from December 2025 to December 2026, one square per day</title>
 <rect x="40" y="28" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <text x="40.0" y="18.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#636c76" text-anchor="start">Dec</text>
 <rect x="40" y="45" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
@@ -47,8 +47,8 @@
 <rect x="142" y="28" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="142" y="45" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="142" y="62" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
-<rect x="142" y="79" width="14" height="14" rx="3" fill="#f6dfae"/>
-<rect x="142" y="96" width="14" height="14" rx="3" fill="#f6dfae"/>
+<rect x="142" y="79" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
+<rect x="142" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="142" y="113" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="142" y="130" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="159" y="28" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
@@ -76,8 +76,8 @@
 <rect x="210" y="28" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="210" y="45" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="210" y="62" width="14" height="14" rx="3" fill="#f6dfae"/>
-<rect x="210" y="79" width="14" height="14" rx="3" fill="#f6dfae"/>
-<rect x="210" y="96" width="14" height="14" rx="3" fill="#f6dfae"/>
+<rect x="210" y="79" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
+<rect x="210" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="210" y="113" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="210" y="130" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="227" y="28" width="14" height="14" rx="3" fill="#f6dfae"/>
@@ -129,7 +129,7 @@
 <rect x="329" y="62" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="329" y="79" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="329" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
-<rect x="329" y="113" width="14" height="14" rx="3" fill="#f6dfae"/>
+<rect x="329" y="113" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="329" y="130" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="346" y="28" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="346" y="45" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
@@ -229,7 +229,7 @@
 <rect x="567" y="45" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="567" y="62" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="567" y="79" width="14" height="14" rx="3" fill="#f6dfae"/>
-<rect x="567" y="96" width="14" height="14" rx="3" fill="#f6dfae"/>
+<rect x="567" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="567" y="113" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="567" y="130" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="584" y="28" width="14" height="14" rx="3" fill="#f6dfae"/>
@@ -323,7 +323,7 @@
 <rect x="788" y="45" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="788" y="62" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="788" y="79" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
-<rect x="788" y="96" width="14" height="14" rx="3" fill="#f6dfae"/>
+<rect x="788" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="788" y="113" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="788" y="130" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="805" y="28" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
@@ -382,11 +382,12 @@
 <rect x="924" y="62" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="924" y="79" width="14" height="14" rx="3" fill="#f6dfae"/>
 <rect x="924" y="96" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
-<rect x="924" y="113" width="14" height="14" rx="3" fill="#c98a1c"/>
+<rect x="924" y="113" width="14" height="14" rx="3" fill="#9a6100"/>
+<rect x="924" y="130" width="14" height="14" rx="3" fill="#e9b95a"/>
 <text x="0.0" y="56.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#636c76" text-anchor="start">Mon</text>
 <text x="0.0" y="90.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#636c76" text-anchor="start">Wed</text>
 <text x="0.0" y="124.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#636c76" text-anchor="start">Fri</text>
-<text x="40.0" y="183.0" font-family="&#x27;IBM Plex Sans&#x27;,&#x27;Segoe UI&#x27;,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d454e" text-anchor="start">693 contributions in the last year</text>
+<text x="40.0" y="183.0" font-family="&#x27;IBM Plex Sans&#x27;,&#x27;Segoe UI&#x27;,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d454e" text-anchor="start">692 contributions in the last year</text>
 <text x="803.0" y="183.0" font-family="&#x27;IBM Plex Sans&#x27;,&#x27;Segoe UI&#x27;,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#636c76" text-anchor="end">Less</text>
 <rect x="813" y="172" width="14" height="14" rx="3" fill="#eef1f4" stroke="#d6dce2"/>
 <rect x="830" y="172" width="14" height="14" rx="3" fill="#f6dfae"/>
