@@ -380,6 +380,7 @@
 <rect x="924" y="28" width="14" height="14" rx="3" fill="#161b22" stroke="#2a313b"/>
 <rect x="924" y="45" width="14" height="14" rx="3" fill="#4a3818"/>
 <rect x="924" y="62" width="14" height="14" rx="3" fill="#4a3818"/>
+<rect x="924" y="79" width="14" height="14" rx="3" fill="#161b22" stroke="#2a313b"/>
 <text x="0.0" y="56.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#8a939e" text-anchor="start">Mon</text>
 <text x="0.0" y="90.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#8a939e" text-anchor="start">Wed</text>
 <text x="0.0" y="124.0" font-family="ui-monospace,&#x27;Cascadia Mono&#x27;,SFMono-Regular,Consolas,Menlo,monospace" font-size="12" font-weight="400" fill="#8a939e" text-anchor="start">Fri</text>
