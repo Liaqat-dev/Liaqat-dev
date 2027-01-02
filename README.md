@@ -101,6 +101,10 @@ A school management system with a staff portal, a student portal and a public la
 
 <img src="https://cdn.simpleicons.org/react" width="18" height="18" alt="React" title="React">&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/vite" width="18" height="18" alt="Vite" title="Vite">&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/express/_/white" width="18" height="18" alt="Express" title="Express">&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/prisma/_/white" width="18" height="18" alt="Prisma" title="Prisma">&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/postgresql" width="18" height="18" alt="PostgreSQL" title="PostgreSQL">
 
+### <img src="https://api.iconify.design/lucide/image.svg?color=%230EA5E9" width="24" height="24" align="top" alt="">&nbsp; FrameViper
+
+[FrameViper](https://frameviper.com) is a free set of image tools with no sign-up. Edit, convert and compress pictures, and make passport or visa photos for 28 documents. Most tools run in your browser, so your files stay on your device. Background removal and some PDF tools use our server.
+
 <br>
 
 ## Open source
